@@ -26,10 +26,18 @@ review always happens in Gmail itself.
     `verify_jwt = false` per function (they verify JWTs themselves; the
     platform check would reject CORS preflights).
 - **Backend**: Supabase project `letterhead`.
-  - Project ref: `bsyhpyvowajbfpiyeinp`
-  - Org: `ItDaaG's Org` (org id `zvphugtqmzwqvspzzeut`)
+  - Project ref: `foqydqkvtmxdpglmwlyd` (since 2026-12-25 — the original
+    project `bsyhpyvowajbfpiyeinp` in ItDaaG's Org got auto-paused and the
+    account hit the free 2-active-project limit, so the backend was rebuilt
+    from migrations on a fresh account; the old project still holds the
+    August data, paused)
+  - Org: `LetterHeadRepo` (org id `idowmrfaudzxkctxriir`, account
+    koolkasig19@gmail.com; Supabase CLI profile `letterhead` — pass
+    `--profile letterhead`, but note `db push` chokes on named profiles
+    ("Unsupported Config Type"): temporarily move `~/.supabase/profile`
+    aside and use `--db-url` instead, then move it back)
   - Region: `eu-west-2`
-  - Project URL: `https://bsyhpyvowajbfpiyeinp.supabase.co`
+  - Project URL: `https://foqydqkvtmxdpglmwlyd.supabase.co`
   - The publishable API key is hardcoded near the top of `index.html`'s
     `<script>` block — that's expected, it's a public, RLS-protected key,
     safe to commit. There is no service-role key or secret anywhere in this
@@ -372,7 +380,7 @@ the old code until each is redeployed:
 
 - Keep `supabase/migrations/` as the source of truth for schema changes —
   add new numbered migration files rather than editing old ones, and apply
-  them to project `bsyhpyvowajbfpiyeinp`.
+  them to project `foqydqkvtmxdpglmwlyd`.
 - The Edge Function is deployed by name (`create-draft`) to that same
   project; redeploying with the same name creates a new version.
 - No billing, no formal legal pages, no Google app verification yet — this
