@@ -6,92 +6,105 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="./config.js"></script>
 
 <style>
+  /* The Writing Desk — letterpress correspondence.
+     Blotter cream + ink + one deep green; brass only for earned-quality
+     moments; oxblood for danger. Dark theme is a midnight study. */
   :root {
-    --paper: #f5f6f3; --paper-raised: #ffffff; --paper-sunken: #eceeea;
-    --ink: #1b2028; --ink-soft: #3a4150; --muted: #5b6472;
-    --line: #dbdfe2; --line-soft: #e7eaec;
-    --accent: #2f4cdb; --accent-soft: #e8ecfc; --accent-ink: #ffffff;
-    --success: #1f7a5c; --success-bg: #e3f3ec;
-    --warning: #b5560b; --warning-bg: #fbeee1;
-    --danger: #c23b3b; --danger-bg: #fbeaea;
-    --focus-ring: #2f4cdb;
-    --shadow: 0 1px 2px rgba(27,32,40,0.04), 0 8px 24px -12px rgba(27,32,40,0.12);
+    --paper: #f2ede0; --paper-raised: #fcf9f0; --paper-sunken: #e9e2cf;
+    --ink: #232a20; --ink-soft: #3e463a; --muted: #6e6b5b;
+    --line: #d9d1bc; --line-soft: #e5decb;
+    --accent: #24513a; --accent-soft: #e0e7da; --accent-ink: #f7f2e4;
+    --brass: #a07c3a; --brass-bg: #f0e7d0;
+    --success: #2e6b4f; --success-bg: #dfeade;
+    --warning: #8a5f14; --warning-bg: #f2e6c8;
+    --danger: #8a3030; --danger-bg: #efdcd4;
+    --focus-ring: #24513a;
+    --shadow: 0 1px 0 rgba(35,42,32,0.05), 0 10px 28px -18px rgba(35,42,32,0.35);
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    --typewriter: "Courier Prime", "Courier New", monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --paper: #12151a; --paper-raised: #181c23; --paper-sunken: #0f1216;
-      --ink: #e7e9ee; --ink-soft: #c7ccd6; --muted: #8d96a6;
-      --line: #2a2f38; --line-soft: #232830;
-      --accent: #8b9dff; --accent-soft: rgba(139,157,255,0.14); --accent-ink: #0e1130;
-      --success: #4fd8a8; --success-bg: rgba(79,216,168,0.12);
-      --warning: #ffb25e; --warning-bg: rgba(255,178,94,0.12);
-      --danger: #ff8686; --danger-bg: rgba(255,134,134,0.12);
-      --focus-ring: #8b9dff;
-      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+      --paper: #141811; --paper-raised: #1b211a; --paper-sunken: #10140e;
+      --ink: #eae6d8; --ink-soft: #cfc9b6; --muted: #8f8c7b;
+      --line: #2e3329; --line-soft: #262b22;
+      --accent: #7fb294; --accent-soft: rgba(127,178,148,0.14); --accent-ink: #0d1b13;
+      --brass: #c9a45c; --brass-bg: rgba(201,164,92,0.14);
+      --success: #83c3a2; --success-bg: rgba(131,195,162,0.13);
+      --warning: #d9b056; --warning-bg: rgba(217,176,86,0.13);
+      --danger: #d08a7e; --danger-bg: rgba(208,138,126,0.13);
+      --focus-ring: #7fb294;
+      --shadow: 0 1px 0 rgba(0,0,0,0.35), 0 10px 28px -18px rgba(0,0,0,0.6);
     }
   }
   :root[data-theme="dark"] {
-    --paper: #12151a; --paper-raised: #181c23; --paper-sunken: #0f1216;
-    --ink: #e7e9ee; --ink-soft: #c7ccd6; --muted: #8d96a6;
-    --line: #2a2f38; --line-soft: #232830;
-    --accent: #8b9dff; --accent-soft: rgba(139,157,255,0.14); --accent-ink: #0e1130;
-    --success: #4fd8a8; --success-bg: rgba(79,216,168,0.12);
-    --warning: #ffb25e; --warning-bg: rgba(255,178,94,0.12);
-    --danger: #ff8686; --danger-bg: rgba(255,134,134,0.12);
-    --focus-ring: #8b9dff;
-    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+    --paper: #141811; --paper-raised: #1b211a; --paper-sunken: #10140e;
+    --ink: #eae6d8; --ink-soft: #cfc9b6; --muted: #8f8c7b;
+    --line: #2e3329; --line-soft: #262b22;
+    --accent: #7fb294; --accent-soft: rgba(127,178,148,0.14); --accent-ink: #0d1b13;
+    --brass: #c9a45c; --brass-bg: rgba(201,164,92,0.14);
+    --success: #83c3a2; --success-bg: rgba(131,195,162,0.13);
+    --warning: #d9b056; --warning-bg: rgba(217,176,86,0.13);
+    --danger: #d08a7e; --danger-bg: rgba(208,138,126,0.13);
+    --focus-ring: #7fb294;
+    --shadow: 0 1px 0 rgba(0,0,0,0.35), 0 10px 28px -18px rgba(0,0,0,0.6);
   }
 
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
     background: var(--paper); color: var(--ink);
-    font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: var(--sans);
     font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3 { font-family: "Lora", Georgia, "Times New Roman", serif; font-weight: 600; text-wrap: balance; margin: 0; }
-  code, .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
-  a { color: var(--accent); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; text-wrap: balance; margin: 0; letter-spacing: 0.005em; }
+  code, .mono { font-family: var(--mono); }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
   button, input, textarea { font-family: inherit; font-size: inherit; color: inherit; }
   button { cursor: pointer; }
   button:disabled { cursor: not-allowed; opacity: 0.5; }
   :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; } }
 
+  /* Masthead: solid paper, double rule underneath — engraved stationery, not glass. */
   .topbar {
     position: sticky; top: 0; z-index: 10;
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 14px 28px;
-    background: color-mix(in srgb, var(--paper) 88%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line-soft);
+    padding: 13px 28px 11px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--ink-soft);
+    box-shadow: 0 3px 0 -2px var(--line);
   }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .brand-mark { width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; font-size: 15px; flex: none; }
-  .brand-name { font-size: 17px; letter-spacing: 0.01em; }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand-mark { width: 26px; height: 26px; border: 1.5px solid var(--ink-soft); border-radius: 50%; color: var(--ink-soft); display: flex; align-items: center; justify-content: center; font-size: 13px; flex: none; align-self: center; }
+  .brand-name { font-family: var(--serif); font-size: 19px; font-weight: 600; letter-spacing: 0.02em; }
   .user-box { display: flex; align-items: center; gap: 12px; }
-  .user-email { font-size: 12.5px; color: var(--muted); font-family: "IBM Plex Mono", monospace; }
+  .user-email { font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
 
-  main { max-width: 860px; margin: 0 auto; padding: 36px 28px 96px; }
+  main { max-width: 960px; margin: 0 auto; padding: 36px 28px 96px; }
   .lede { color: var(--muted); max-width: 62ch; margin: 0 0 32px; font-size: 15px; }
   .lede strong { color: var(--ink-soft); font-weight: 600; }
 
-  .card { background: var(--paper-raised); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 22px; }
-  .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
-  .card-head h2 { font-size: 18px; }
-  .card-sub { color: var(--muted); font-size: 13.5px; margin: 2px 0 18px; }
+  /* Sheets of paper: tight corners, hairline edge, a thin head rule under each title. */
+  .card { background: var(--paper-raised); border: 1px solid var(--line); border-radius: 3px; box-shadow: var(--shadow); padding: 22px 26px 24px; margin-bottom: 26px; }
+  .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--line-soft); padding-bottom: 10px; }
+  .card-head h2 { font-size: 19px; }
+  .card-sub { color: var(--muted); font-size: 13.5px; margin: 10px 0 18px; }
 
   .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
   .field:last-child { margin-bottom: 0; }
   .field label { font-size: 12.5px; font-weight: 600; color: var(--ink-soft); letter-spacing: 0.02em; }
   .field-hint { font-size: 12px; color: var(--muted); }
   input[type="text"], input[type="email"], textarea {
-    background: var(--paper-sunken); border: 1px solid var(--line); border-radius: 8px;
+    background: var(--paper-raised); border: 1px solid var(--line); border-radius: 2px;
+    border-bottom-color: var(--ink-soft);
     padding: 9px 11px; color: var(--ink); width: 100%;
   }
   textarea { resize: vertical; min-height: 150px; line-height: 1.6; }
@@ -99,23 +112,24 @@
   .row { display: flex; gap: 14px; }
   .row > .field { flex: 1; }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 8px; border: 1px solid transparent; padding: 8px 14px; font-size: 13.5px; font-weight: 600; white-space: nowrap; line-height: 1.2; transition: filter 120ms ease, background 120ms ease, border-color 120ms ease; }
-  .btn-primary { background: var(--accent); color: var(--accent-ink); }
-  .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
-  .btn-secondary { background: var(--paper-sunken); color: var(--ink-soft); border-color: var(--line); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 2px; border: 1px solid transparent; padding: 8px 15px; font-size: 13.5px; font-weight: 600; white-space: nowrap; line-height: 1.2; transition: filter 120ms ease, background 120ms ease, border-color 120ms ease, box-shadow 120ms ease; }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 2px 0 rgba(35,42,32,0.25); }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.1); }
+  .btn-primary:active:not(:disabled) { box-shadow: none; transform: translateY(1px); }
+  .btn-secondary { background: transparent; color: var(--ink-soft); border-color: var(--ink-soft); }
   .btn-secondary:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
   .btn-ghost { background: transparent; color: var(--muted); padding: 6px 8px; }
   .btn-ghost:hover:not(:disabled) { color: var(--danger); }
-  .btn-sm { padding: 5px 10px; font-size: 12.5px; }
+  .btn-sm { padding: 5px 11px; font-size: 12.5px; }
 
-  .pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--paper-sunken); color: var(--muted); border: 1px solid var(--line); }
+  .pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 2px; font-size: 12.5px; font-weight: 600; background: var(--paper-sunken); color: var(--muted); border: 1px solid var(--line); }
   .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
   .pill.is-success { background: var(--success-bg); color: var(--success); border-color: transparent; }
   .pill.is-warning { background: var(--warning-bg); color: var(--warning); border-color: transparent; }
   .pill.is-danger { background: var(--danger-bg); color: var(--danger); border-color: transparent; }
 
   .cv-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .cv-chip { display: flex; align-items: center; gap: 10px; background: var(--paper-sunken); border: 1px solid var(--line); border-radius: 10px; padding: 9px 13px; flex: 1; min-width: 220px; }
+  .cv-chip { display: flex; align-items: center; gap: 10px; background: var(--paper-sunken); border: 1px solid var(--line); border-radius: 2px; padding: 9px 13px; flex: 1; min-width: 220px; }
   .cv-chip-icon { font-size: 17px; }
   .cv-chip-name { font-weight: 600; font-size: 13.5px; }
   .cv-chip-meta { font-size: 12px; color: var(--muted); }
@@ -123,24 +137,46 @@
   input[type="file"] { display: none; }
 
   .tokens { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .token-btn { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; background: var(--accent-soft); color: var(--accent); border: none; border-radius: 6px; padding: 4px 8px; }
+  .token-btn { font-family: var(--mono); font-size: 11.5px; background: var(--accent-soft); color: var(--accent); border: none; border-radius: 2px; padding: 4px 8px; }
   .token-btn:hover { filter: brightness(1.1); }
 
-  .preview { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 16px; }
-  #briefBar { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+  .preview { margin-top: 18px; }
+  #briefBar { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
   #briefBar label { font-size: 12px; font-weight: 600; color: var(--ink-soft); flex: none; }
   #briefBar input { flex: 1; }
-  .preview-subject { font-weight: 600; margin-bottom: 8px; }
-  .preview-body { white-space: pre-wrap; color: var(--ink-soft); font-size: 14px; }
-  .preview-empty { color: var(--muted); font-size: 13.5px; }
+
+  /* The letter: a raised sheet with the sender's engraved letterhead.
+     This is the one loud thing in the design — everything else stays quiet. */
+  .letter-sheet {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    box-shadow: var(--shadow);
+    padding: 26px 30px 28px;
+    position: relative;
+    max-width: 660px; margin: 0 auto;
+  }
+  .letter-foot { max-width: 660px; margin: 10px auto 0; }
+  .letter-name {
+    font-family: var(--serif); font-weight: 500; font-size: 15px;
+    letter-spacing: 0.28em; text-transform: uppercase; text-align: center;
+    color: var(--ink); margin-bottom: 10px;
+  }
+  .letter-rule { border-top: 1px solid var(--ink-soft); border-bottom: 1px solid var(--ink-soft); height: 3px; margin-bottom: 16px; }
+  .letter-meta { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+  .letter-meta b { color: var(--ink-soft); font-weight: 500; }
+  .letter-divider { border-top: 1px dashed var(--line); margin: 12px 0 14px; }
+  .preview-subject { font-family: var(--typewriter); font-weight: 700; font-size: 14.5px; margin-bottom: 10px; color: var(--ink); }
+  .preview-body { white-space: pre-wrap; color: var(--ink-soft); font-family: var(--typewriter); font-size: 14px; line-height: 1.65; }
+  .preview-empty { color: var(--muted); font-size: 13.5px; font-style: italic; }
 
   .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
   .toolbar-left { display: flex; gap: 8px; flex-wrap: wrap; }
   .stats { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); }
   .stats b { font-variant-numeric: tabular-nums; color: var(--ink-soft); }
 
-  .paste-panel { background: var(--paper-sunken); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 16px; }
-  .paste-panel textarea { min-height: 110px; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; }
+  .paste-panel { background: var(--paper-sunken); border: 1px solid var(--line); border-radius: 2px; padding: 14px; margin-bottom: 16px; }
+  .paste-panel textarea { min-height: 110px; font-family: var(--mono); font-size: 12.5px; }
   .paste-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
 
   .research-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
@@ -149,15 +185,15 @@
   .research-item:first-of-type { border-top: none; }
   .research-item input[type="checkbox"] { margin-top: 3px; flex: none; }
   .research-q { font-size: 13px; color: var(--ink-soft); }
-  .research-topic { display: inline-block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 6px; border-radius: 4px; margin-right: 7px; background: var(--accent-soft); color: var(--accent); vertical-align: 1px; }
-  .research-topic.person { background: var(--warning-bg); color: var(--warning); }
-  .research-query { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .research-topic { display: inline-block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 6px; border-radius: 2px; margin-right: 7px; background: var(--accent-soft); color: var(--accent); vertical-align: 1px; }
+  .research-topic.person { background: var(--brass-bg); color: var(--brass); }
+  .research-query { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 2px; }
   .research-answer { font-size: 12.5px; color: var(--ink-soft); margin-top: 4px; padding-left: 10px; border-left: 2px solid var(--line); }
-  .research-notes { margin: 12px 0 4px; padding: 10px 12px; background: var(--accent-soft); border-radius: 8px; font-size: 12.5px; color: var(--ink-soft); }
+  .research-notes { margin: 12px 0 4px; padding: 10px 12px; background: var(--accent-soft); border-radius: 2px; font-size: 12.5px; color: var(--ink-soft); }
 
   #traceOverlay { position: fixed; inset: 0; z-index: 50; background: color-mix(in srgb, var(--ink) 55%, transparent); display: flex; align-items: flex-start; justify-content: center; padding: 5vh 16px; overflow-y: auto; }
   #traceOverlay[hidden] { display: none; }
-  .trace-card { background: var(--paper-raised); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); width: 100%; max-width: 720px; padding: 20px 22px 26px; }
+  .trace-card { background: var(--paper-raised); border: 1px solid var(--line); border-radius: 3px; box-shadow: var(--shadow); width: 100%; max-width: 720px; padding: 20px 24px 26px; }
   .trace-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
   .trace-head h2 { font-size: 18px; }
   .trace-sec { margin-top: 18px; }
@@ -168,68 +204,112 @@
   .trace-kv span { color: var(--muted); }
   .trace-used { color: var(--success); font-weight: 600; }
   .trace-unused { color: var(--muted); }
-  .trace-block { white-space: pre-wrap; font-size: 12.5px; line-height: 1.55; background: var(--paper-sunken); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; color: var(--ink-soft); max-height: 240px; overflow-y: auto; }
+  .trace-block { white-space: pre-wrap; font-size: 12.5px; line-height: 1.55; background: var(--paper-sunken); border: 1px solid var(--line); border-radius: 2px; padding: 10px 12px; color: var(--ink-soft); max-height: 240px; overflow-y: auto; }
   .trace-attempt { border-top: 1px solid var(--line-soft); padding: 10px 0; }
   .trace-attempt:first-of-type { border-top: none; }
   .trace-attempt-head { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); margin-bottom: 4px; }
   .trace-feedback { font-size: 12px; color: var(--muted); margin-top: 4px; }
   .trace-card details > summary { cursor: pointer; font-size: 12.5px; color: var(--accent); margin-bottom: 8px; }
 
-  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
-  table { width: 100%; border-collapse: collapse; min-width: 720px; }
-  thead th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; background: var(--paper-sunken); padding: 9px 12px; border-bottom: 1px solid var(--line); position: sticky; top: 0; }
+  /* The ledger: ruled lines, serif column heads, mono addresses. */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 2px; }
+  table { width: 100%; border-collapse: collapse; min-width: 820px; table-layout: fixed; }
+  thead th:nth-child(3) { width: 165px; }
+  thead th { text-align: left; font-family: var(--serif); font-size: 12.5px; font-weight: 600; font-style: italic; color: var(--ink-soft); background: var(--paper-sunken); padding: 8px 12px; border-bottom: 1px solid var(--ink-soft); position: sticky; top: 0; }
   tbody td { padding: 8px 12px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
   tbody tr:last-child td { border-bottom: none; }
-  tbody input[type="text"], tbody input[type="email"] { background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 5px 7px; width: 100%; }
+  tbody input[type="text"], tbody input[type="email"] { background: transparent; border: 1px solid transparent; border-bottom-color: transparent; border-radius: 2px; padding: 5px 7px; width: 100%; }
   tbody input:hover { border-color: var(--line); }
   tbody input:focus { background: var(--paper-sunken); border-color: var(--accent); }
-  td.col-email { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; }
+  td.col-email { font-family: var(--mono); font-size: 12.5px; }
   td.col-actions { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-  th.col-status, td.col-status { width: 150px; }
-  th.col-actions, td.col-actions { width: 150px; }
+  th.col-status, td.col-status { width: 118px; }
+  th.col-actions, td.col-actions { width: 238px; }
+  td.col-actions .btn-ghost.btn-sm { padding: 4px 6px; }
 
-  .status-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; }
-  .status-pill.pending { background: var(--paper-sunken); color: var(--muted); border: 1px solid var(--line); }
-  .status-pill.creating { background: var(--accent-soft); color: var(--accent); }
-  .status-pill.drafted { background: var(--success-bg); color: var(--success); }
-  .status-pill.error { background: var(--danger-bg); color: var(--danger); }
-  .status-note { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 400; }
-  .score-badge { display: inline-block; margin-top: 3px; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; cursor: help; }
-  .score-badge.score-ok { background: var(--success-bg); color: var(--success); }
+  /* Rubber stamps. Uppercase is the stamp's own vernacular — used only here. */
+  .status-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; border: 1.5px solid currentColor; white-space: nowrap; }
+  .status-pill.pending { color: var(--muted); border-style: dashed; border-width: 1px; }
+  .status-pill.creating { color: var(--accent); background: var(--accent-soft); }
+  .status-pill.drafted { color: var(--success); background: var(--success-bg); transform: rotate(-2deg); }
+  .status-pill.error { color: var(--danger); background: var(--danger-bg); }
+  .status-note { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 11px; color: var(--muted); margin-top: 3px; font-weight: 400; letter-spacing: 0; text-transform: none; cursor: help; }
+  .score-badge { display: block; width: max-content; margin-top: 4px; font-size: 11px; font-weight: 600; font-family: var(--mono); padding: 2px 7px; border-radius: 2px; cursor: help; white-space: nowrap; }
+  .score-badge.score-ok { background: var(--brass-bg); color: var(--brass); }
   .score-badge.score-low { background: var(--danger-bg); color: var(--danger); }
   .spin { display: inline-block; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; border-top-color: transparent; animation: spin 0.7s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
+  /* Selected ledger line: a quiet tint plus a brass edge in the margin. */
+  tr.row-active td { background: var(--accent-soft); }
+  tr.row-active td:first-child { box-shadow: inset 3px 0 0 var(--brass); }
+
+  /* Stat chips double as status filters. */
+  .stat-chip { background: transparent; border: 1px solid transparent; border-radius: 2px; padding: 2px 8px; font-size: 12.5px; color: var(--muted); font-weight: 400; }
+  .stat-chip b { font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+  .stat-chip:hover { border-color: var(--line); }
+  .stat-chip.is-active { border-color: var(--accent); color: var(--accent); }
+  .stat-chip.is-active b { color: var(--accent); }
+  .filter-hint { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 2px; padding: 12px 16px; color: var(--muted); font-size: 13px; }
+
+  /* The postmark moment: the drafted stamp lands once, with a brass ring. */
+  .status-pill.just-drafted { animation: stamp-land 250ms ease-out, stamp-ring 650ms ease-out; }
+  @keyframes stamp-land { from { transform: scale(1.25) rotate(-8deg); } to { transform: scale(1) rotate(-2deg); } }
+  @keyframes stamp-ring { from { box-shadow: 0 0 0 0 var(--brass); } to { box-shadow: 0 0 0 10px transparent; } }
+
   .empty-state { text-align: center; padding: 40px 20px; color: var(--muted); }
-  .empty-state h3 { font-size: 15px; color: var(--ink-soft); margin-bottom: 6px; }
+  .empty-state h3 { font-size: 16px; color: var(--ink-soft); margin-bottom: 6px; }
   .empty-state .btn { margin-top: 14px; }
 
   .foot-note { color: var(--muted); font-size: 12.5px; text-align: center; margin-top: 8px; }
-  .banner { display: flex; gap: 10px; align-items: flex-start; background: var(--warning-bg); color: var(--warning); border-radius: 10px; padding: 11px 14px; font-size: 13px; margin-bottom: 16px; }
+  .banner { display: flex; gap: 10px; align-items: flex-start; background: var(--warning-bg); color: var(--warning); border: 1px solid currentColor; border-radius: 2px; padding: 11px 14px; font-size: 13px; margin-bottom: 16px; }
   .banner a { color: inherit; text-decoration: underline; }
 
   /* first-run setup sheet */
   .setup-wrap { max-width: 620px; margin: 8vh auto 0; padding: 0 24px 64px; }
-  .setup-sheet { background: var(--paper-raised); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 36px 40px 32px; }
-  .setup-sheet > .brand-mark { width: 40px; height: 40px; border-radius: 10px; font-size: 20px; margin-bottom: 18px; }
-  .setup-sheet h1 { font-size: 24px; margin-bottom: 10px; }
+  .setup-sheet { background: var(--paper-raised); border: 1px solid var(--line); border-radius: 3px; box-shadow: var(--shadow); padding: 36px 40px 32px; }
+  .setup-sheet > .brand-mark { width: 40px; height: 40px; font-size: 20px; margin-bottom: 18px; }
+  .setup-sheet h1 { font-size: 25px; margin-bottom: 10px; }
   .setup-sheet > p { color: var(--muted); margin: 0 0 24px; max-width: 54ch; }
   .setup-steps { list-style: none; counter-reset: step; margin: 0 0 24px; padding: 0; }
   .setup-steps li { counter-increment: step; display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line-soft); }
-  .setup-steps li::before { content: counter(step); flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 500; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .setup-steps li::before { content: counter(step); flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); font-family: var(--mono); font-size: 12.5px; font-weight: 500; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
   .setup-steps b { display: block; font-weight: 600; color: var(--ink-soft); margin-bottom: 2px; }
   .setup-steps p { margin: 0; font-size: 13.5px; color: var(--muted); }
-  .setup-cmd { display: block; background: var(--paper-sunken); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; margin-top: 8px; font-size: 12.5px; color: var(--ink-soft); overflow-x: auto; white-space: nowrap; }
+  .setup-cmd { display: block; background: var(--paper-sunken); border: 1px solid var(--line); border-radius: 2px; padding: 9px 12px; margin-top: 8px; font-size: 12.5px; color: var(--ink-soft); overflow-x: auto; white-space: nowrap; }
   .setup-foot { font-size: 12.5px; color: var(--muted); margin: 0; border-top: 1px dashed var(--line); padding-top: 16px; }
 
-  /* signed-out hero */
-  .hero-wrap { max-width: 480px; margin: 10vh auto 0; padding: 0 24px; text-align: center; }
-  .hero-mark { width: 56px; height: 56px; border-radius: 14px; background: var(--accent); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px; }
-  .hero-wrap h1 { font-size: 26px; margin-bottom: 10px; }
-  .hero-wrap p { color: var(--muted); margin: 0 0 26px; }
-  .google-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--paper-raised); border: 1px solid var(--line); border-radius: 10px; padding: 11px 20px; font-weight: 600; font-size: 14px; box-shadow: var(--shadow); }
-  .google-btn:hover { border-color: var(--accent); }
-  .hero-note { margin-top: 18px; font-size: 12.5px; color: var(--muted); }
+  /* signed-out hero: a letterpress masthead. */
+  .hero-wrap { max-width: 540px; margin: 11vh auto 0; padding: 0 24px; text-align: center; }
+  .hero-mark { width: 54px; height: 54px; border: 2px solid var(--ink); border-radius: 50%; color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 25px; margin: 0 auto 22px; }
+  .hero-rule { border-top: 1px solid var(--ink-soft); border-bottom: 1px solid var(--ink-soft); height: 4px; width: 120px; margin: 0 auto 26px; }
+  .hero-wrap h1 { font-size: 34px; line-height: 1.18; margin-bottom: 18px; }
+  .hero-wrap p { color: var(--muted); margin: 0 0 30px; font-size: 15.5px; }
+  .google-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--paper-raised); border: 1px solid var(--ink-soft); border-radius: 2px; padding: 11px 22px; font-weight: 600; font-size: 14px; box-shadow: var(--shadow); }
+  .google-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-note { margin-top: 20px; font-size: 12.5px; color: var(--muted); }
+
+  /* ---- toasts, journey strip, bulk toolbar, CV readability ---- */
+  #toastStack { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; flex-direction: column; align-items: center; gap: 8px; width: max-content; max-width: min(92vw, 520px); }
+  .toast { display: flex; align-items: center; gap: 14px; background: var(--paper-raised); border: 1px solid var(--line); border-left: 3px solid var(--muted); border-radius: 2px; box-shadow: var(--shadow); padding: 10px 14px; font-size: 13px; color: var(--ink-soft); max-width: 100%; }
+  .toast.is-success { border-left-color: var(--success); }
+  .toast.is-error { border-left-color: var(--danger); }
+  .toast.is-info { border-left-color: var(--accent); }
+  .toast-action { flex: none; background: transparent; border: 1px solid var(--ink-soft); border-radius: 2px; padding: 4px 10px; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); }
+  .toast-action:hover { border-color: var(--accent); color: var(--accent); }
+  .toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .journey-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line-soft); padding-bottom: 10px; margin-bottom: 14px; }
+  .journey-head h2 { font-size: 16px; }
+  .journey-steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; flex-wrap: wrap; }
+  .journey-steps li { flex: 1 1 220px; display: flex; }
+  .journey-step { display: flex; align-items: center; gap: 11px; width: 100%; text-align: left; background: transparent; border: 1px solid var(--line-soft); border-radius: 2px; padding: 10px 12px; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+  .journey-step:hover { border-color: var(--accent); color: var(--accent); }
+  .journey-num { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); font-family: var(--mono); font-size: 12.5px; font-weight: 500; display: flex; align-items: center; justify-content: center; }
+  .journey-step.is-done { color: var(--muted); }
+  .journey-step.is-done .journey-num { border-color: var(--brass); color: var(--brass); background: var(--brass-bg); }
+  .cv-readability { display: inline-flex; align-items: center; gap: 5px; margin-top: 3px; padding: 1px 7px; border-radius: 2px; font-size: 11px; font-weight: 600; }
+  .cv-readability.is-success { background: var(--success-bg); color: var(--success); }
+  .cv-readability.is-warning { background: var(--warning-bg); color: var(--warning); cursor: help; }
 </style>
 </head>
 <body>
@@ -269,7 +349,8 @@
 <div id="signedOutView" hidden>
   <div class="hero-wrap">
     <div class="hero-mark">✉</div>
-    <h1>Cold outreach, without the busywork</h1>
+    <h1>Every application, a letter worth signing</h1>
+    <div class="hero-rule"></div>
     <p>Keep your CV, your message, and your target companies in one place. Letterhead writes a personalized, CV-attached draft into your own Gmail for every company — you review and hit send yourself.</p>
     <button class="google-btn" id="signInBtn">
       <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.9c1.7-1.57 2.7-3.88 2.7-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.9-2.26c-.8.54-1.84.86-3.06.86-2.35 0-4.34-1.59-5.05-3.72H.94v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.95 10.7A5.4 5.4 0 0 1 3.67 9c0-.59.1-1.17.28-1.7V4.97H.94A9 9 0 0 0 0 9c0 1.45.35 2.83.94 4.03l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.51.46 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 0 0 .94 4.97l3.01 2.33C4.66 5.17 6.65 3.58 9 3.58z"/></svg>
@@ -281,6 +362,18 @@
 
 <main id="appView" hidden>
   <p class="lede">Keep your CV, your message, and your target companies in one place. <strong>Letterhead</strong> writes a personalized, CV-attached draft into your Gmail for every company — you review and hit send yourself, nothing goes out on its own.</p>
+
+  <div class="card" id="journeyStrip" hidden>
+    <div class="journey-head">
+      <h2>Three steps to your first draft</h2>
+      <button type="button" class="btn btn-ghost btn-sm" id="journeyDismiss" aria-label="Dismiss this checklist">✕</button>
+    </div>
+    <ol class="journey-steps">
+      <li><button type="button" class="journey-step" data-journey-target="cv-heading"><span class="journey-num">1</span><span class="journey-label">Upload your CV</span></button></li>
+      <li><button type="button" class="journey-step" data-journey-target="template-heading"><span class="journey-num">2</span><span class="journey-label">Make the template yours</span></button></li>
+      <li><button type="button" class="journey-step" data-journey-target="companies-heading"><span class="journey-num">3</span><span class="journey-label">Add a company and create your first draft</span></button></li>
+    </ol>
+  </div>
 
   <div id="reauthBanner"></div>
 
@@ -323,9 +416,13 @@
         <button type="button" class="btn btn-secondary" id="addRowBtn">+ Add company</button>
         <button type="button" class="btn btn-secondary" id="pasteBtn">Paste a list</button>
         <button type="button" class="btn btn-secondary" id="quickAddBtn">Quick add from text</button>
+        <button type="button" class="btn btn-secondary" id="csvExportBtn">Download CSV</button>
         <a class="btn btn-secondary" href="https://mail.google.com/mail/u/0/#drafts" target="_blank" rel="noopener">Open Gmail drafts ↗</a>
       </div>
-      <button type="button" class="btn btn-primary" id="bulkDraftBtn">Create drafts for pending</button>
+      <div class="toolbar-right">
+        <button type="button" class="btn btn-secondary" id="writeAllBtn" disabled>✨ Write all</button>
+        <button type="button" class="btn btn-primary" id="bulkDraftBtn">Create drafts for pending</button>
+      </div>
     </div>
     <div class="stats" id="statsRow"></div>
     <div style="height:14px"></div>
@@ -427,6 +524,148 @@
     return (n / (1024 * 1024)).toFixed(1) + " MB";
   }
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  // ---- toasts: small paper slips, stacked bottom-center, ~5s unless sticky ----
+  function toast(message, kind, opts) {
+    opts = opts || {};
+    var stack = document.getElementById("toastStack");
+    if (!stack) {
+      stack = document.createElement("div");
+      stack.id = "toastStack";
+      document.body.appendChild(stack);
+    }
+    var el = document.createElement("div");
+    el.className = "toast is-" + (kind === "success" || kind === "error" ? kind : "info");
+    el.setAttribute("role", "status");
+    var msg = document.createElement("span");
+    msg.textContent = String(message == null ? "" : message);
+    el.appendChild(msg);
+    var timer = null;
+    function dismiss() {
+      clearTimeout(timer);
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }
+    if (opts.actionLabel) {
+      var act = document.createElement("button");
+      act.type = "button";
+      act.className = "toast-action";
+      act.textContent = opts.actionLabel;
+      act.addEventListener("click", function () {
+        dismiss();
+        if (typeof opts.onAction === "function") opts.onAction();
+      });
+      el.appendChild(act);
+    }
+    stack.appendChild(el);
+    if (!opts.sticky) timer = setTimeout(dismiss, opts.duration || 5000);
+    return { dismiss: dismiss, el: el };
+  }
+
+  // ---- CSV export of the companies ledger ----
+  function csvField(v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
+  function downloadCsv() {
+    var cols = ["company", "contact_name", "contact_email", "role", "status", "quality_score", "generated_at", "channel", "intent"];
+    var lines = [cols.map(csvField).join(",")];
+    state.companies.forEach(function (c) {
+      lines.push(cols.map(function (k) { return csvField(c[k]); }).join(","));
+    });
+    var blob = new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "letterhead-campaign.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  // ---- shared bulk-run mechanism: progress label + Stop button ----
+  var bulkRun = { active: false, cancelled: false };
+  function showStopButton(anchorBtn) {
+    var stop = document.getElementById("bulkStopBtn");
+    if (!stop) {
+      stop = document.createElement("button");
+      stop.type = "button";
+      stop.id = "bulkStopBtn";
+      stop.className = "btn btn-secondary btn-sm";
+      stop.addEventListener("click", function () {
+        bulkRun.cancelled = true;
+        stop.disabled = true;
+        stop.textContent = "Stopping…";
+      });
+    }
+    stop.textContent = "Stop";
+    stop.disabled = false;
+    stop.hidden = false;
+    anchorBtn.insertAdjacentElement("afterend", stop);
+  }
+  function hideStopButton() {
+    var stop = document.getElementById("bulkStopBtn");
+    if (stop) stop.hidden = true;
+  }
+  // Runs perRow(row) serially with ~350ms spacing, showing "<verb> i of n…" on
+  // btn. Stop is checked between rows; perRow returning false aborts the run.
+  async function runBulk(btn, rows, verb, restoreLabel, perRow) {
+    if (bulkRun.active || rows.length === 0) return;
+    bulkRun.active = true;
+    bulkRun.cancelled = false;
+    btn.disabled = true;
+    showStopButton(btn);
+    for (var i = 0; i < rows.length; i++) {
+      if (bulkRun.cancelled) break;
+      btn.textContent = verb + " " + (i + 1) + " of " + rows.length + "…";
+      var keepGoing = await perRow(rows[i]);
+      if (keepGoing === false) break;
+      await sleep(350);
+    }
+    bulkRun.active = false;
+    hideStopButton();
+    btn.textContent = restoreLabel;
+    renderStats();
+    updateWriteAllDisabled();
+  }
+  function updateWriteAllDisabled() {
+    var btn = document.getElementById("writeAllBtn");
+    if (!btn || bulkRun.active) return;
+    btn.disabled = !state.companies.some(function (c) { return c.status === "pending" || c.status === "error"; });
+  }
+
+  // ---- first-run journey strip ----
+  function journeyDismissed() {
+    try { return localStorage.getItem("lh_journey_dismissed") === "1"; } catch (e) { return false; }
+  }
+  function dismissJourney() {
+    try { localStorage.setItem("lh_journey_dismissed", "1"); } catch (e) { /* private mode etc. */ }
+    var strip = document.getElementById("journeyStrip");
+    if (strip) strip.hidden = true;
+  }
+  function renderJourney() {
+    updateWriteAllDisabled();
+    var strip = document.getElementById("journeyStrip");
+    if (!strip) return;
+    if (journeyDismissed()) { strip.hidden = true; return; }
+    var done = [
+      !!state.cv,
+      String(state.template.body || "").trim().length > 0 && String(state.template.your_name || "").trim().length > 0,
+      state.companies.some(function (c) { return c.status === "drafted"; })
+    ];
+    if (done[0] && done[1] && done[2]) { dismissJourney(); return; }
+    strip.hidden = false;
+    var steps = strip.querySelectorAll(".journey-step");
+    for (var i = 0; i < steps.length && i < done.length; i++) {
+      steps[i].classList.toggle("is-done", done[i]);
+      var num = steps[i].querySelector(".journey-num");
+      if (num) num.textContent = done[i] ? "✓" : String(i + 1);
+    }
+  }
+  document.getElementById("journeyStrip").addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("#journeyDismiss")) { dismissJourney(); return; }
+    var step = e.target.closest && e.target.closest("[data-journey-target]");
+    if (!step) return;
+    var target = document.getElementById(step.getAttribute("data-journey-target"));
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 
   function mergeTemplate(row, tpl) {
     var firstName = (row.contact_name || "").trim().split(/\s+/)[0] || "there";
@@ -613,13 +852,18 @@
     renderPreview();
     renderStats();
     renderTable();
+    renderJourney();
   }
 
   function renderCv() {
     var chip = document.getElementById("cvChip");
     var uploadBtn = document.getElementById("cvUploadBtn");
     if (state.cv) {
-      chip.innerHTML = '<div class="cv-chip"><span class="cv-chip-icon">📄</span><div><div class="cv-chip-name">' + escapeHtml(state.cv.filename) + '</div><div class="cv-chip-meta">' + formatBytes(state.cv.size) + '</div></div></div>';
+      var readable = typeof state.cv.cv_text === "string" && state.cv.cv_text.trim().length > 0;
+      var readLine = readable
+        ? '<span class="cv-readability is-success">Readable — the AI can quote from it</span>'
+        : '<span class="cv-readability is-warning" title="Scanned or image-only PDFs can&#39;t be read. Export a text-based PDF to fix this.">No text layer — drafts will lean on your template</span>';
+      chip.innerHTML = '<div class="cv-chip"><span class="cv-chip-icon">📄</span><div><div class="cv-chip-name">' + escapeHtml(state.cv.filename) + '</div><div class="cv-chip-meta">' + formatBytes(state.cv.size) + '</div>' + readLine + '</div></div>';
       uploadBtn.textContent = "Replace file";
     } else {
       chip.innerHTML = '<div class="cv-empty">No CV uploaded yet.</div>';
@@ -679,8 +923,18 @@
       if (sp.location) bits.push(escapeHtml(sp.location));
       profileLine = '<div class="field-hint" style="margin-top:4px">🔗 Captured from LinkedIn' + (bits.length ? ': ' + bits.join(" · ") : "") + '</div>';
     }
+    // Render the message as a letter on a raised sheet, topped with the
+    // sender's engraved letterhead (their name over a double rule).
+    var senderName = (state.template.your_name || "").trim();
+    var headHtml = (senderName ? '<div class="letter-name">' + escapeHtml(senderName) + '</div>' : '') + '<div class="letter-rule"></div>';
+    var metaHtml = isLinkedIn
+      ? '<div class="letter-meta"><b>LinkedIn message</b> for ' + escapeHtml(sample.contact_name || sample.company || "this contact") + '</div>'
+      : '<div class="letter-meta"><b>To</b> ' + escapeHtml((sample.contact_name ? sample.contact_name + " " : "") + (sample.contact_email ? "<" + sample.contact_email + ">" : "(no address yet)")) + '</div>';
     var subjectHtml = isLinkedIn ? "" : '<div class="preview-subject">' + escapeHtml(subject || "(no subject)") + '</div>';
-    el.innerHTML = subjectHtml + '<div class="preview-body">' + escapeHtml(body || "(empty body)") + '</div><div class="field-hint" style="margin-top:8px">' + escapeHtml(label) + '</div>' + scoreLine + profileLine;
+    el.innerHTML =
+      '<div class="letter-sheet">' + headHtml + metaHtml + '<div class="letter-divider"></div>' + subjectHtml +
+      '<div class="preview-body">' + escapeHtml(body || "(empty body)") + '</div></div>' +
+      '<div class="letter-foot"><div class="field-hint">' + escapeHtml(label) + '</div>' + scoreLine + profileLine + '</div>';
     renderBrief();
     renderResearch();
   }
@@ -698,23 +952,39 @@
       escapeHtml(row.intent || "") + '">';
   }
 
+  // Which status the companies ledger is filtered to ("all" shows everything).
+  var statusFilter = "all";
+
+  function statChipHtml(filter, count, label) {
+    return '<button type="button" class="stat-chip' + (statusFilter === filter ? " is-active" : "") +
+      '" data-filter="' + filter + '"><b>' + count + "</b> " + label + "</button>";
+  }
+
   function renderStats() {
     var total = state.companies.length;
     var drafted = state.companies.filter(function (c) { return c.status === "drafted"; }).length;
     var pending = state.companies.filter(function (c) { return c.status === "pending" || c.status === "error"; }).length;
     var review = state.companies.filter(function (c) { return c.status === "needs_review"; }).length;
     document.getElementById("statsRow").innerHTML =
-      "<span><b>" + total + "</b> total</span><span><b>" + drafted + "</b> drafted</span><span><b>" + pending + "</b> pending</span>" +
-      (review ? "<span><b>" + review + "</b> needs review</span>" : "");
+      statChipHtml("all", total, "total") + statChipHtml("drafted", drafted, "drafted") + statChipHtml("pending", pending, "pending") +
+      (review ? statChipHtml("needs_review", review, "needs review") : "");
     document.getElementById("bulkDraftBtn").disabled = pending === 0 || !state.cv;
   }
+
+  document.getElementById("statsRow").addEventListener("click", function (e) {
+    var chip = e.target.closest && e.target.closest("[data-filter]");
+    if (!chip) return;
+    statusFilter = chip.getAttribute("data-filter");
+    renderTable(); renderStats();
+  });
 
   function scoreBadgeHtml(row) {
     if (typeof row.quality_score !== "number") return "";
     var passes = (row.quality_attempts || 1) + (row.quality_attempts === 1 ? " pass" : " passes");
     var cls = row.quality_score >= 80 ? "score-ok" : "score-low";
-    return '<span class="score-badge ' + cls + '" title="' + escapeHtml(row.quality_feedback || "") + '">' +
-      row.quality_score + '/100 · ' + passes + '</span>';
+    var tip = passes + (row.quality_feedback ? " — " + row.quality_feedback : "");
+    return '<span class="score-badge ' + cls + '" title="' + escapeHtml(tip) + '">' +
+      row.quality_score + '/100</span>';
   }
 
   function statusPillHtml(row) {
@@ -722,9 +992,17 @@
     if (row.status === "generating") return '<span class="status-pill creating"><span class="spin"></span> Writing…</span>';
     if (row.status === "scoring") return '<span class="status-pill creating"><span class="spin"></span> Scoring…</span>';
     if (row.status === "creating") return '<span class="status-pill creating"><span class="spin"></span> Creating…</span>';
-    if (row.status === "drafted") return '<span class="status-pill drafted">Drafted ✓</span>' + badge;
-    if (row.status === "needs_review") return '<span class="status-pill error">Needs review<span class="status-note">' + escapeHtml(row.error || "Under the quality bar") + '</span></span>' + badge;
-    if (row.status === "error") return '<span class="status-pill error">Failed<span class="status-note">' + escapeHtml(row.error || "") + '</span></span>';
+    // Notes live beside the stamp, never inside it — a rubber stamp with a
+    // paragraph wrapped into it turns into a tall unreadable box.
+    if (row.status === "drafted") {
+      // Play the stamp-landing animation only on the render right after the
+      // draft was created — clear the flag so later re-renders stay still.
+      var stampCls = row.justDrafted ? " just-drafted" : "";
+      if (row.justDrafted) delete row.justDrafted;
+      return '<span class="status-pill drafted' + stampCls + '">Drafted</span>' + badge;
+    }
+    if (row.status === "needs_review") return '<span class="status-pill error">Held</span><span class="status-note" title="' + escapeHtml(row.error || "") + '">' + escapeHtml(row.error || "Under the quality bar") + '</span>' + badge;
+    if (row.status === "error") return '<span class="status-pill error">Failed</span><span class="status-note" title="' + escapeHtml(row.error || "") + '">' + escapeHtml(row.error || "") + '</span>';
     return '<span class="status-pill pending">Pending</span>' + badge;
   }
 
@@ -744,7 +1022,22 @@
       if (btn) btn.addEventListener("click", function () { addCompany(); });
       return;
     }
-    var rows = state.companies.map(function (row) {
+    // Status filter narrows what renders — never what state.companies holds.
+    var visible = state.companies;
+    if (statusFilter !== "all") {
+      visible = state.companies.filter(function (c) {
+        if (statusFilter === "drafted") return c.status === "drafted";
+        if (statusFilter === "needs_review") return c.status === "needs_review";
+        return c.status === "pending" || c.status === "error";
+      });
+    }
+    if (visible.length === 0) {
+      area.innerHTML = '<div class="filter-hint">No companies match this filter.<button type="button" class="btn btn-secondary btn-sm" id="filterShowAllBtn">Show all</button></div>';
+      var showAllBtn = document.getElementById("filterShowAllBtn");
+      if (showAllBtn) showAllBtn.addEventListener("click", function () { statusFilter = "all"; renderTable(); renderStats(); });
+      return;
+    }
+    var rows = visible.map(function (row) {
       var busy = row.status === "creating" || row.status === "generating" || row.status === "scoring";
       var isLinkedIn = row.channel === "linkedin";
       var actionHtml;
@@ -756,7 +1049,10 @@
           ? '<button type="button" class="btn btn-primary btn-sm" data-action="copy-linkedin" data-id="' + row.id + '">Copy message</button>'
           : '<button type="button" class="btn btn-primary btn-sm" data-action="write" data-id="' + row.id + '">Write message</button>';
       } else if (row.status === "drafted") {
-        actionHtml = '<button type="button" class="btn btn-secondary btn-sm" data-action="redo" data-id="' + row.id + '">Recreate</button>';
+        actionHtml = '<button type="button" class="btn btn-secondary btn-sm" data-action="redo" data-id="' + row.id + '">Recreate</button>' +
+          '<a class="btn btn-secondary btn-sm" href="https://mail.google.com/mail/u/0/#search/' +
+          encodeURIComponent("in:drafts to:" + row.contact_email) +
+          '" target="_blank" rel="noopener" title="Find this draft in Gmail">Open ↗</a>';
       } else if (row.status === "needs_review") {
         actionHtml = '<button type="button" class="btn btn-secondary btn-sm" data-action="force" data-id="' + row.id + '" title="Create the Gmail draft despite the low score">Create anyway</button>';
       } else {
@@ -766,12 +1062,13 @@
         '<button type="button" class="btn btn-ghost btn-sm" data-action="channel" data-id="' + row.id + '" title="Switch between an email draft and a LinkedIn message">' +
         (isLinkedIn ? "in" : "✉") + '</button>';
       var writeHtml = (busy || (isLinkedIn && !row.generated_linkedin)) ? "" :
-        '<button type="button" class="btn btn-ghost btn-sm" data-action="write" data-id="' + row.id + '" title="Write this ' + (isLinkedIn ? "message" : "email") + ' with AI">' +
-        (row.generated_at ? "✨ Rewrite" : "✨ Write") + '</button>';
+        '<button type="button" class="btn btn-ghost btn-sm" data-action="write" data-id="' + row.id + '" title="' +
+        (row.generated_at ? "Rewrite" : "Write") + ' this ' + (isLinkedIn ? "message" : "email") + ' with AI" aria-label="' +
+        (row.generated_at ? "Rewrite with AI" : "Write with AI") + '">✨</button>';
       var traceHtml = (busy || !(row.generated_at || row.generation_trace)) ? "" :
         '<button type="button" class="btn btn-ghost btn-sm" data-action="trace" data-id="' + row.id + '" title="See what this draft was built from" aria-label="How it was made">&#9432;</button>';
       actionHtml = chanHtml + writeHtml + traceHtml + actionHtml;
-      return "<tr data-id=\"" + row.id + "\">" +
+      return "<tr data-id=\"" + row.id + "\"" + (String(row.id) === String(state.previewRowId) ? ' class="row-active"' : "") + ">" +
         '<td><input type="text" data-field="company" data-id="' + row.id + '" value="' + escapeHtml(row.company) + '" placeholder="Company"></td>' +
         '<td><input type="text" data-field="contact_name" data-id="' + row.id + '" value="' + escapeHtml(row.contact_name) + '" placeholder="Contact name"></td>' +
         '<td class="col-email"><input type="email" data-field="contact_email" data-id="' + row.id + '" value="' + escapeHtml(row.contact_email) + '" placeholder="name@company.com"></td>' +
@@ -803,10 +1100,34 @@
     return res.data;
   }
 
-  async function removeCompany(id) {
-    state.companies = state.companies.filter(function (c) { return c.id !== id; });
+  var pendingDeletes = {};
+
+  function removeCompany(id) {
+    var idx = state.companies.findIndex(function (c) { return c.id === id; });
+    if (idx < 0) return;
+    var held = state.companies[idx];
+    state.companies.splice(idx, 1);
     renderTable(); renderStats(); renderPreview();
-    await sb.from("companies").delete().eq("id", id);
+    // Hold the actual DB delete for ~6s so the toast's Undo can cancel it.
+    pendingDeletes[id] = {
+      timer: setTimeout(function () {
+        delete pendingDeletes[id];
+        sb.from("companies").delete().eq("id", id).then(function (res) {
+          if (res && res.error) console.error("delete company failed:", res.error);
+        });
+      }, 6000)
+    };
+    toast('Removed ' + (held.company || "row"), "info", {
+      actionLabel: "Undo",
+      duration: 6000,
+      onAction: function () {
+        if (!pendingDeletes[id]) return; // already deleted, or undone once
+        clearTimeout(pendingDeletes[id].timer);
+        delete pendingDeletes[id];
+        state.companies.splice(Math.min(idx, state.companies.length), 0, held);
+        renderTable(); renderStats(); renderPreview();
+      }
+    });
   }
 
   var fieldSaveTimers = {};
@@ -867,9 +1188,9 @@
     if (res.error) {
       var d = res.data || {};
       if (d.error === "not_configured") {
-        alert("Quick Add needs the ANTHROPIC_API_KEY Edge Function secret — it isn't set.");
+        toast("Quick Add needs the ANTHROPIC_API_KEY Edge Function secret — it isn't set.", "info");
       } else {
-        alert(describeInvokeError(res.error, res.data) || "Couldn't read a contact from that text.");
+        toast(describeInvokeError(res.error, res.data) || "Couldn't read a contact from that text.", "error");
       }
       return null;
     }
@@ -1033,7 +1354,7 @@
     if (res.error) {
       var d = res.data || {};
       if (d.error !== "not_configured") {
-        alert(describeInvokeError(res.error, res.data) || "Couldn't suggest research for this contact.");
+        toast(describeInvokeError(res.error, res.data) || "Couldn't suggest research for this contact.", "error");
       }
       renderResearch();
       return;
@@ -1060,7 +1381,7 @@
     if (res.error) {
       var d = res.data || {};
       if (d.error !== "not_configured") {
-        alert(describeInvokeError(res.error, res.data) || "The research run didn't finish.");
+        toast(describeInvokeError(res.error, res.data) || "The research run didn't finish.", "error");
       }
     }
     var fresh = await sb.from("companies").select("*").eq("id", row.id).maybeSingle();
@@ -1240,7 +1561,7 @@
 
     var gen = await generateForRow(row);
     if (gen.skipped) {
-      alert("AI drafting isn't set up yet — add ANTHROPIC_API_KEY to the Edge Function secrets.");
+      toast("AI drafting isn't set up yet — add ANTHROPIC_API_KEY to the Edge Function secrets.", "info");
     } else if (gen.ok) {
       state.previewRowId = row.id;
     }
@@ -1252,6 +1573,7 @@
   async function createDraftForRow(row, force) {
     // A LinkedIn row has no Gmail path — write it and copy it instead.
     if (row.channel === "linkedin") return writeDraftForRow(row);
+    var wasDrafted = row.status === "drafted";
     // Flush any not-yet-saved edits to this row before the function reads it.
     await saveCompanyRow(row.id);
     row.status = "generating"; row.error = null;
@@ -1286,6 +1608,8 @@
     // the edge function is the source of truth for status — refetch the row
     var fresh = await sb.from("companies").select("*").eq("id", row.id).maybeSingle();
     if (fresh.data) {
+      // The stamp just landed — let statusPillHtml play the postmark once.
+      if (fresh.data.status === "drafted" && !wasDrafted) fresh.data.justDrafted = true;
       var idx = state.companies.findIndex(function (c) { return c.id === row.id; });
       if (idx >= 0) state.companies[idx] = fresh.data;
     } else if (result.error) {
@@ -1303,17 +1627,15 @@
 
   async function createPendingDrafts() {
     var bulkBtn = document.getElementById("bulkDraftBtn");
-    bulkBtn.disabled = true;
     // Bulk "Create drafts" is the Gmail path — skip LinkedIn-channel rows.
     var pending = state.companies.filter(function (c) {
       return (c.status === "pending" || c.status === "error") && c.channel !== "linkedin";
     });
-    for (var i = 0; i < pending.length; i++) {
-      var updated = await createDraftForRow(pending[i]);
-      if (updated && updated.status === "error" && /reconnect|not connected|sign in again/i.test(updated.error || "")) break;
-      await sleep(350);
-    }
-    renderStats();
+    await runBulk(bulkBtn, pending, "Filing", "Create drafts for pending", async function (row) {
+      var updated = await createDraftForRow(row);
+      // A dead Google connection fails every row the same way — stop early.
+      if (updated && updated.status === "error" && /reconnect|not connected|sign in again/i.test(updated.error || "")) return false;
+    });
   }
 
   // ---------------- event wiring ----------------
@@ -1323,7 +1645,7 @@
     document.getElementById("cvUploadBtn").textContent = "Reading CV…";
     var ok = await saveCv(file);
     renderCv();
-    if (!ok) alert("Couldn't save your CV — try again in a moment.");
+    if (!ok) toast("Couldn't save your CV — try again in a moment.", "error");
     else if (state.cv && !state.cv.cv_text) {
       console.info("CV saved, but no text could be extracted (scanned PDF or unsupported format). Drafts will rely on your template.");
     }
@@ -1374,7 +1696,7 @@
     document.getElementById("pastePanel").hidden = true;
     document.getElementById("pasteArea").value = "";
     renderTable(); renderStats(); renderPreview();
-    if (added === 0) alert("Nothing to add — check the format: Company, Contact name, Contact email, Role.");
+    if (added === 0) toast("Nothing to add — check the format: Company, Contact name, Contact email, Role.", "info");
   });
 
   document.getElementById("quickAddBtn").addEventListener("click", function () {
@@ -1412,7 +1734,29 @@
     }
   });
 
+  // Escape closes the paste / quick-add panels. The trace overlay has its own
+  // Escape handler — while it's open, that press belongs to it alone.
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (!document.getElementById("traceOverlay").hidden) return;
+    var pastePanel = document.getElementById("pastePanel");
+    var quickAddPanel = document.getElementById("quickAddPanel");
+    if (!pastePanel.hidden) pastePanel.hidden = true;
+    if (!quickAddPanel.hidden) quickAddPanel.hidden = true;
+  });
+
   document.getElementById("bulkDraftBtn").addEventListener("click", createPendingDrafts);
+
+  // "Write all": generate-only pass over every pending/error row — LinkedIn
+  // rows included (no Gmail step) — sharing the bulk progress + Stop treatment.
+  document.getElementById("writeAllBtn").addEventListener("click", async function () {
+    var rows = state.companies.filter(function (c) { return c.status === "pending" || c.status === "error"; });
+    await runBulk(this, rows, "Writing", "✨ Write all", async function (row) {
+      await writeDraftForRow(row);
+    });
+  });
+  document.getElementById("csvExportBtn").addEventListener("click", downloadCsv);
+  updateWriteAllDisabled();
 
   document.getElementById("tableArea").addEventListener("input", function (e) {
     var field = e.target.getAttribute && e.target.getAttribute("data-field");
@@ -1423,7 +1767,8 @@
     row[field] = e.target.value;
     if (row.status === "error") { row.status = "pending"; row.error = null; }
     scheduleFieldSave(id);
-    if (state.companies[0] && state.companies[0].id === id) renderPreview();
+    var previewed = state.previewRowId ? findCompany(state.previewRowId) : state.companies[0];
+    if (previewed && String(previewed.id) === String(id)) renderPreview();
   });
 
   document.getElementById("tableArea").addEventListener("focusout", function (e) {
@@ -1439,9 +1784,52 @@
     }, 0);
   });
 
+  // Point the preview (and brief + research, via renderPreview) at a row by its
+  // data-id. Ids come off the DOM as strings, so match by string but store the
+  // row's own id — findCompany compares with ===. Row highlighting is re-tinted
+  // in place; the table itself is never rebuilt here (that would destroy a
+  // focused input).
+  function setPreviewRow(idAttr) {
+    var hit = null;
+    for (var i = 0; i < state.companies.length; i++) {
+      if (String(state.companies[i].id) === String(idAttr)) { hit = state.companies[i]; break; }
+    }
+    if (!hit) return;
+    if (hit.id !== state.previewRowId) {
+      state.previewRowId = hit.id;
+      renderPreview();
+    }
+    var trs = document.querySelectorAll("#tableArea tbody tr[data-id]");
+    Array.prototype.forEach.call(trs, function (tr) {
+      tr.classList.toggle("row-active", tr.getAttribute("data-id") === String(hit.id));
+    });
+  }
+
+  document.getElementById("tableArea").addEventListener("focusin", function (e) {
+    var id = e.target.getAttribute && e.target.getAttribute("data-id");
+    if (id) setPreviewRow(id);
+  });
+
+  document.getElementById("tableArea").addEventListener("keydown", function (e) {
+    // Enter on the last row's role cell reads as "next line, please".
+    if (e.key !== "Enter") return;
+    var t = e.target;
+    if (!t.getAttribute || t.getAttribute("data-field") !== "role") return;
+    var tr = t.closest && t.closest("tr");
+    if (!tr || tr.nextElementSibling) return;
+    e.preventDefault();
+    // Blur first so the deferred-render guard doesn't swallow the new row.
+    t.blur();
+    document.getElementById("addRowBtn").click();
+  });
+
   document.getElementById("tableArea").addEventListener("click", function (e) {
     var actionEl = e.target.closest && e.target.closest("[data-action]");
-    if (!actionEl) return;
+    if (!actionEl) {
+      var tr = e.target.closest && e.target.closest("tr[data-id]");
+      if (tr) setPreviewRow(tr.getAttribute("data-id"));
+      return;
+    }
     var action = actionEl.getAttribute("data-action");
     var id = actionEl.getAttribute("data-id");
     var row = findCompany(id);
