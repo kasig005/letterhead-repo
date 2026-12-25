@@ -389,7 +389,10 @@ Deno.serve(async (req: Request) => {
       system,
       messages: [{ role: "user", content: userText }],
     };
-    if (effort) body.output_config = { effort };
+    // output_config.effort only exists on Opus 5+/Sonnet 5+/Fable models —
+    // older models (a self-hoster's ANTHROPIC_MODEL override) reject it.
+    const supportsEffort = /^claude-(opus-5|sonnet-5|fable)/.test(model);
+    if (effort && supportsEffort) body.output_config = { effort };
     const res = await fetch(ANTHROPIC_URL, {
       method: "POST",
       headers: anthropicHeaders,
@@ -398,6 +401,9 @@ Deno.serve(async (req: Request) => {
     const data = await res.json().catch(() => null);
     if (!res.ok) {
       throw new Error(data?.error?.message || `Claude API returned ${res.status}`);
+    }
+    if (data?.stop_reason === "max_tokens") {
+      throw new Error("The model's response was cut off before it finished — try again.");
     }
     return { parsed: parseJsonLoose(extractText(data)), model: data?.model || model };
   }
@@ -450,7 +456,9 @@ Deno.serve(async (req: Request) => {
         ? `${targetBlock}\n\n${prevDraftBlock}\n\nA judge scored that draft ${judged.score}/100 and asked for these specific fixes:\n${judged.feedback}${breakdownLine}\n\nRevise the draft so it addresses every point above. Keep the parts that already work; change only what the feedback calls out, and do not reintroduce problems from an earlier draft.`
         : `${targetBlock}\n\nWrite a first draft.`;
 
-      const w = await callClaude(WRITER_MODEL, writerSystem, writerUser, 1200, "low");
+      // 4000, not ~1200: the writer's thinking tokens count against max_tokens,
+      // and a cut-off response means unparseable JSON. Only produced tokens bill.
+      const w = await callClaude(WRITER_MODEL, writerSystem, writerUser, 4000, "low");
       if (!w.parsed || !w.parsed.body) throw new Error("Writer did not return a usable draft.");
       draft = { subject: String(w.parsed.subject || "").trim(), body: String(w.parsed.body || "").trim() };
 
@@ -529,7 +537,11 @@ Deno.serve(async (req: Request) => {
       writer_context: targetBlock.slice(0, 12000),
     };
 
-    await userClient.from("companies").update({
+    // This write gates the status transition out of generating/scoring —
+    // supabase-js reports failures via `error` rather than throwing, and
+    // swallowing one here would strand the row in a spinner state while the
+    // client hears ok:true.
+    const finalWrite = await userClient.from("companies").update({
       status: passed ? "pending" : "needs_review",
       error: passed
         ? null
@@ -537,6 +549,7 @@ Deno.serve(async (req: Request) => {
       generation_trace: trace,
       updated_at: new Date().toISOString(),
     }).eq("id", companyId);
+    if (finalWrite.error) throw new Error(`Couldn't save the draft's status: ${finalWrite.error.message}`);
 
     return json({
       ok: true,

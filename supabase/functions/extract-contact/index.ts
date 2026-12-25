@@ -195,7 +195,7 @@ Deno.serve(async (req: Request) => {
       headers: anthropicHeaders,
       body: JSON.stringify({
         model: MODEL,
-        max_tokens: kind === "linkedin" ? 1200 : 400,
+        max_tokens: kind === "linkedin" ? 2500 : 1000,
         system,
         messages: [{ role: "user", content: userMsg }],
       }),
@@ -203,6 +203,9 @@ Deno.serve(async (req: Request) => {
     const data = await res.json().catch(() => null);
     if (!res.ok) {
       throw new Error(data?.error?.message || `Claude API returned ${res.status}`);
+    }
+    if (data?.stop_reason === "max_tokens") {
+      throw new Error("The extraction response was cut off before it finished — try again with less text.");
     }
 
     const parsed = parseJsonLoose(extractText(data));

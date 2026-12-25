@@ -14,9 +14,9 @@ Letterhead as normal.
 3. Click **Load unpacked** and select this `extension/` folder.
 4. Chrome shows the extension with an **ID** (a long string of letters).
    **Copy it.**
-5. In `index.html`, set `QUICKADD_EXTENSION_ID` (near the top of the `<script>`
-   block) to that ID and redeploy the site. Until you do, the extension still
-   works but the Letterhead tab falls back to asking you to paste the page text.
+5. In `config.js`, set `quickAddExtensionId` to that ID and redeploy the site.
+   Until you do, the extension still works but the Letterhead tab falls back to
+   asking you to paste the page text.
 
 The extension ID stays the same as long as this folder isn't moved or renamed.
 Reloading after an update (the ↻ on the card) keeps the same ID.
@@ -25,8 +25,10 @@ Reloading after an update (the ↻ on the card) keeps the same ID.
 
 - Confirm `LETTERHEAD_URL` in **`popup.js`** and **`background.js`**, and the
   `externally_connectable` match in **`manifest.json`**, all point at the real
-  deployed app: `https://letterhead-repo.koolkasig19.workers.dev` (a
-  `*.workers.dev` Worker serving static assets — not a Cloudflare Pages URL).
+  deployed app. (For this repo's own instance that's
+  `https://letterhead-repo.koolkasig19.workers.dev` — a `*.workers.dev` Worker
+  serving static assets. Self-hosting your own copy? Put your URL in all three
+  places; the manifest can't read config files, so this stays manual.)
 - The Letterhead tab must be signed in; the extraction call runs as that
   signed-in user.
 - The backend needs the `extract-contact` Edge Function deployed and

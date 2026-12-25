@@ -198,10 +198,13 @@ Deno.serve(async (req: Request) => {
       }))
       .filter((p) => p.question);
 
-    await userClient
+    // supabase-js reports failures via `error`, not by throwing — don't return
+    // ok:true for prompts that were never actually persisted.
+    const upd = await userClient
       .from("companies")
       .update({ research_prompts: prompts, updated_at: new Date().toISOString() })
       .eq("id", companyId);
+    if (upd.error) throw new Error(`Couldn't save the research prompts: ${upd.error.message}`);
 
     return json({ ok: true, prompts });
   } catch (err) {

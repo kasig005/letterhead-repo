@@ -1,0 +1,22 @@
+# Local CLI config so `supabase link` / `db push` / `functions deploy` work
+# straight from a fresh clone (no `supabase init` needed).
+project_id = "letterhead"
+
+# Every function verifies the caller's JWT itself (auth.getUser()), so the
+# platform-level check is off — otherwise CORS preflight (OPTIONS) requests,
+# which carry no Authorization header, would be rejected before the function
+# can answer them.
+[functions.create-draft]
+verify_jwt = false
+
+[functions.generate-draft]
+verify_jwt = false
+
+[functions.extract-contact]
+verify_jwt = false
+
+[functions.suggest-research]
+verify_jwt = false
+
+[functions.run-research]
+verify_jwt = false

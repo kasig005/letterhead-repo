@@ -13,6 +13,18 @@ review always happens in Gmail itself.
   reads/writes, storage, and calling the Edge Function. Deployable to any
   static host (currently: Cloudflare Pages, connected to this repo's GitHub
   remote for auto-deploy on push).
+  - **Instance settings live in `config.js`** (2026-12-25): `index.html`
+    loads `./config.js` and reads `window.LETTERHEAD_CONFIG`
+    (`supabaseUrl`, `supabaseKey`, `quickAddExtensionId`). The committed
+    `config.js` carries this instance's live values; `config.example.js` is
+    the template. When config.js is missing or still example values, the
+    page shows a built-in setup screen (`#setupView`) instead of a dead
+    sign-in button. Both files must be deployed next to index.html.
+  - **Self-host path** (2026-12-25): `setup.ps1` / `setup.sh` automate
+    link → `db push` → deploy all five functions → secrets → write
+    config.js via the Supabase CLI; `supabase/config.toml` pins
+    `verify_jwt = false` per function (they verify JWTs themselves; the
+    platform check would reject CORS preflights).
 - **Backend**: Supabase project `letterhead`.
   - Project ref: `bsyhpyvowajbfpiyeinp`
   - Org: `ItDaaG's Org` (org id `zvphugtqmzwqvspzzeut`)
@@ -329,6 +341,32 @@ agent's terminal action is always a reviewable Gmail draft.
   the Gmail API enabled, then re-authorize (existing tokens don't gain
   scopes). Check `edge_logs` for `/auth/v1/callback?...scope=` to see
   what was actually granted.
+
+### Robustness fixes (2026-12-25) — **functions edited but NOT yet redeployed**
+
+A code review pass fixed these in the repo; the deployed functions still run
+the old code until each is redeployed:
+
+- `run-research`: unparseable model output used to `return` early, skipping
+  the catch-block rollback and stranding prompts at `status:"running"`
+  forever (perpetual spinner) — now throws so the rollback runs. Both final
+  writes now re-fetch `research_prompts` and merge by id (a mid-flight
+  "Regenerate" was previously clobbered by the pre-run snapshot). The
+  rollback's `status === "running"` check now actually matches (it tests the
+  fresh DB array, not the pre-update snapshot). `max_tokens` 3000 → 8000.
+  `WEB_SEARCH_MODERN` is now a prefix match so dated snapshot model ids
+  aren't silently downgraded to the legacy web-search variant.
+- All Claude callers (`generate-draft`, `extract-contact`, `run-research`):
+  `stop_reason === "max_tokens"` now throws a clear "cut off" error instead
+  of surfacing as a confusing JSON-parse failure; writer cap 1200 → 4000,
+  extract caps 1200/400 → 2500/1000 (thinking tokens count against the cap).
+- `generate-draft`: `output_config.effort` is only sent to models that
+  support it (Opus 5+/Sonnet 5+/Fable prefix check) — a self-hoster setting
+  `ANTHROPIC_MODEL` to an older model used to get a 400 on every call. The
+  final status write (the one that leaves `generating`/`scoring`) now checks
+  `error` instead of silently stranding the row while returning ok:true.
+- `suggest-research`: the `research_prompts` write is checked — no more
+  `ok:true` for prompts that never persisted.
 
 ## Working conventions
 

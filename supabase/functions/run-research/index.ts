@@ -32,11 +32,12 @@ const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
 // results is weak on the small models. Override with ANTHROPIC_RESEARCH_RUN_MODEL.
 const DEFAULT_MODEL = "claude-sonnet-5";
 // web_search_20260209 (dynamic filtering) needs Opus 4.6+/Sonnet 4.6+/Sonnet 5;
-// anything older must use the basic web_search_20250305 variant.
-const WEB_SEARCH_MODERN = new Set([
+// anything older must use the basic web_search_20250305 variant. Prefix match
+// so dated snapshot ids (claude-sonnet-5-2025…) aren't silently downgraded.
+const WEB_SEARCH_MODERN_PREFIXES = [
   "claude-opus-5", "claude-opus-4-8", "claude-opus-4-7", "claude-opus-4-6",
-  "claude-sonnet-5", "claude-sonnet-4-6", "claude-fable-5",
-]);
+  "claude-sonnet-5", "claude-sonnet-4-6", "claude-fable",
+];
 const MAX_SEARCHES = 5;
 const MAX_PAUSE_TURNS = 4;
 
@@ -144,7 +145,8 @@ Deno.serve(async (req: Request) => {
   };
   if (ANTHROPIC_WORKSPACE_ID) anthropicHeaders["anthropic-workspace-id"] = ANTHROPIC_WORKSPACE_ID;
 
-  const webSearchType = WEB_SEARCH_MODERN.has(MODEL) ? "web_search_20260209" : "web_search_20250305";
+  const webSearchType = WEB_SEARCH_MODERN_PREFIXES.some((p) => MODEL.startsWith(p))
+    ? "web_search_20260209" : "web_search_20250305";
   const system = `${RUN_GUIDE}\n\nRespond with ONLY the JSON object. No code fences, no commentary.`;
   const questionLines = targets
     .map((p) => `- ${p.id} [${p.topic || "company"}]: ${clean(p.question)}${p.query ? `  (try: ${clean(p.query)})` : ""}`)
@@ -176,7 +178,10 @@ Deno.serve(async (req: Request) => {
         headers: anthropicHeaders,
         body: JSON.stringify({
           model: MODEL,
-          max_tokens: 3000,
+          // Generous cap: the model's thinking tokens count against it, and a
+          // truncated response means unparseable JSON. Output tokens are only
+          // billed when actually produced.
+          max_tokens: 8000,
           system,
           messages,
           tools: [{ type: webSearchType, name: "web_search", max_uses: MAX_SEARCHES }],
@@ -185,6 +190,9 @@ Deno.serve(async (req: Request) => {
       const data = await res.json().catch(() => null);
       if (!res.ok) {
         throw new Error(data?.error?.message || `Claude API returned ${res.status}`);
+      }
+      if (data?.stop_reason === "max_tokens") {
+        throw new Error("The research response was cut off before it finished — try running fewer questions at once.");
       }
       if (data?.stop_reason === "pause_turn" && Array.isArray(data.content)) {
         messages.push({ role: "assistant", content: data.content });
@@ -196,9 +204,9 @@ Deno.serve(async (req: Request) => {
     if (!final) throw new Error("Research did not finish (too many continuation turns).");
 
     const parsed = parseJsonLoose(extractText(final));
-    if (!parsed) {
-      return json({ error: "research_failed", message: "Could not read the research results." }, 502);
-    }
+    // Throw, don't return: the catch below owns rolling the prompts back off
+    // "running" — an early return here would strand them spinning forever.
+    if (!parsed) throw new Error("Could not read the research results.");
 
     const findings: Record<string, any> = {};
     (Array.isArray(parsed.findings) ? parsed.findings : []).forEach((f: any) => {
@@ -206,8 +214,15 @@ Deno.serve(async (req: Request) => {
     });
     const notes = clean(parsed.notes);
 
-    const merged = allPrompts.map((p) => {
-      if (!targets.some((t) => t.id === p.id)) return p;
+    // Re-fetch before writing: the searches take a while, and research_prompts
+    // may have changed under us (e.g. a "Regenerate" mid-flight). Merging by id
+    // into the fresh array avoids clobbering it with our pre-run snapshot.
+    const freshRes = await userClient.from("companies")
+      .select("research_prompts, research_notes").eq("id", companyId).maybeSingle();
+    const base: any[] = Array.isArray(freshRes.data?.research_prompts)
+      ? freshRes.data.research_prompts : allPrompts;
+    const merged = base.map((p) => {
+      if (!targets.some((t) => t.id === p?.id)) return p;
       const f = findings[p.id];
       return {
         ...p,
@@ -218,24 +233,32 @@ Deno.serve(async (req: Request) => {
       };
     });
 
-    await userClient.from("companies")
+    const upd = await userClient.from("companies")
       .update({
         research_prompts: merged,
-        research_notes: notes || company.research_notes || null,
+        research_notes: notes || freshRes.data?.research_notes || company.research_notes || null,
         updated_at: new Date().toISOString(),
       })
       .eq("id", companyId);
+    if (upd.error) throw new Error(`Couldn't save the research results: ${upd.error.message}`);
 
     return json({ ok: true, notes, prompts: merged });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Something went wrong running the research.";
-    // Roll the targeted prompts back off "running" so the UI isn't stuck.
-    const rolledBack = allPrompts.map((p) =>
-      targets.some((t) => t.id === p.id) && p.status === "running" ? { ...p, status: "suggested" } : p
-    );
-    await userClient.from("companies")
-      .update({ research_prompts: rolledBack, updated_at: new Date().toISOString() })
-      .eq("id", companyId);
+    // Roll the targeted prompts back off "running" so the UI isn't stuck —
+    // against a fresh read, for the same mid-flight-change reason as above.
+    try {
+      const freshRb = await userClient.from("companies")
+        .select("research_prompts").eq("id", companyId).maybeSingle();
+      const rbBase: any[] = Array.isArray(freshRb.data?.research_prompts)
+        ? freshRb.data.research_prompts : allPrompts;
+      const rolledBack = rbBase.map((p) =>
+        targets.some((t) => t.id === p?.id) && p.status === "running" ? { ...p, status: "suggested" } : p
+      );
+      await userClient.from("companies")
+        .update({ research_prompts: rolledBack, updated_at: new Date().toISOString() })
+        .eq("id", companyId);
+    } catch { /* best effort — the error below is what matters */ }
     return json({ error: "research_failed", message }, 502);
   }
 });

@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="./config.js"></script>
 
 <style>
   :root {
@@ -207,6 +208,20 @@
   .banner { display: flex; gap: 10px; align-items: flex-start; background: var(--warning-bg); color: var(--warning); border-radius: 10px; padding: 11px 14px; font-size: 13px; margin-bottom: 16px; }
   .banner a { color: inherit; text-decoration: underline; }
 
+  /* first-run setup sheet */
+  .setup-wrap { max-width: 620px; margin: 8vh auto 0; padding: 0 24px 64px; }
+  .setup-sheet { background: var(--paper-raised); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 36px 40px 32px; }
+  .setup-sheet > .brand-mark { width: 40px; height: 40px; border-radius: 10px; font-size: 20px; margin-bottom: 18px; }
+  .setup-sheet h1 { font-size: 24px; margin-bottom: 10px; }
+  .setup-sheet > p { color: var(--muted); margin: 0 0 24px; max-width: 54ch; }
+  .setup-steps { list-style: none; counter-reset: step; margin: 0 0 24px; padding: 0; }
+  .setup-steps li { counter-increment: step; display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line-soft); }
+  .setup-steps li::before { content: counter(step); flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 500; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .setup-steps b { display: block; font-weight: 600; color: var(--ink-soft); margin-bottom: 2px; }
+  .setup-steps p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .setup-cmd { display: block; background: var(--paper-sunken); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; margin-top: 8px; font-size: 12.5px; color: var(--ink-soft); overflow-x: auto; white-space: nowrap; }
+  .setup-foot { font-size: 12.5px; color: var(--muted); margin: 0; border-top: 1px dashed var(--line); padding-top: 16px; }
+
   /* signed-out hero */
   .hero-wrap { max-width: 480px; margin: 10vh auto 0; padding: 0 24px; text-align: center; }
   .hero-mark { width: 56px; height: 56px; border-radius: 14px; background: var(--accent); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px; }
@@ -225,6 +240,30 @@
     <div class="brand-name">Letterhead</div>
   </div>
   <div class="user-box" id="userBox"></div>
+</div>
+
+<div id="setupView" hidden>
+  <div class="setup-wrap">
+    <div class="setup-sheet">
+      <div class="brand-mark">✉</div>
+      <h1>Your Letterhead needs an address</h1>
+      <p>This copy isn't connected to a backend yet, so there's nowhere to sign in to. Wiring one up takes a Supabase account (the free tier is plenty) and about fifteen minutes.</p>
+      <ol class="setup-steps">
+        <li><div><b>Run the setup script</b>
+          <p>From a terminal in the Letterhead folder:</p>
+          <code class="setup-cmd">./setup.ps1 on Windows — ./setup.sh on Mac/Linux</code>
+          <p style="margin-top:8px">It applies the database schema, deploys the functions, and writes <code>config.js</code> for you.</p>
+        </div></li>
+        <li><div><b>Create a Google OAuth client</b>
+          <p>So drafts can land in each person's own Gmail. The script prints the exact clicks when it finishes.</p>
+        </div></li>
+        <li><div><b>Reload this page</b>
+          <p>Once <code>config.js</code> exists, this screen becomes the sign-in page.</p>
+        </div></li>
+      </ol>
+      <p class="setup-foot">Prefer doing it by hand? Copy <code>config.example.js</code> to <code>config.js</code> and fill in your project's two values — the full walkthrough is in the <a href="https://github.com/kasig005/letterhead-repo#readme" target="_blank" rel="noopener">README</a>.</p>
+    </div>
+  </div>
 </div>
 
 <div id="signedOutView" hidden>
@@ -345,13 +384,24 @@
 (function () {
   "use strict";
 
-  var SUPABASE_URL = "https://bsyhpyvowajbfpiyeinp.supabase.co";
-  var SUPABASE_KEY = "sb_publishable_R1TFMZtwxIV78fdWNuibhw_01ZwJ5LB";
+  // Instance settings live in config.js (window.LETTERHEAD_CONFIG) so pulling
+  // a new index.html never means re-editing it. setup.ps1 / setup.sh write it.
+  var CFG = window.LETTERHEAD_CONFIG || {};
+  var SUPABASE_URL = String(CFG.supabaseUrl || "").replace(/\/+$/, "");
+  var SUPABASE_KEY = String(CFG.supabaseKey || "");
   var GMAIL_SCOPE = "https://www.googleapis.com/auth/gmail.compose";
-  // Quick Add browser extension. Set this to the ID chrome://extensions shows
-  // after "Load unpacked" (see extension/README.md). Left as-is, the manual
-  // paste box still works; only the one-click extension handoff is disabled.
-  var QUICKADD_EXTENSION_ID = "hcojcedajhnpecoaeodjmgjdkgnaeodg";
+  // Quick Add browser extension ID (optional — see extension/README.md).
+  // Without it, the manual paste box still works; only the one-click
+  // extension handoff is disabled.
+  var QUICKADD_EXTENSION_ID = String(CFG.quickAddExtensionId || "");
+
+  // No backend wired up yet (fresh download, config.js missing or still the
+  // example values) → show the setup screen instead of a dead sign-in button.
+  if (!/^https:\/\/[a-z0-9-]+\.supabase\.(co|in|red)$/.test(SUPABASE_URL) ||
+      !SUPABASE_KEY || SUPABASE_KEY.indexOf("YOUR_") === 0) {
+    document.getElementById("setupView").hidden = false;
+    return;
+  }
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   var state = {
@@ -870,7 +920,7 @@
     var panel = document.getElementById("quickAddPanel");
     var statusEl = document.getElementById("quickAddStatus");
     var canMessage = window.chrome && chrome.runtime && typeof chrome.runtime.sendMessage === "function";
-    if (!canMessage || !QUICKADD_EXTENSION_ID || QUICKADD_EXTENSION_ID === "__FILL_ME_IN__") {
+    if (!canMessage || !QUICKADD_EXTENSION_ID) {
       panel.hidden = false;
       statusEl.textContent = "Quick Add extension not detected — paste the page text here.";
       document.getElementById("quickAddArea").focus();
@@ -934,7 +984,9 @@
       if (p.status === "running") {
         answerHtml = '<div class="research-answer field-hint"><span class="spin"></span> Looking…</div>';
       } else if (p.status === "done") {
-        var srcs = Array.isArray(p.sources) ? p.sources.filter(Boolean) : [];
+        var srcs = Array.isArray(p.sources)
+          ? p.sources.filter(function (u) { return /^https?:\/\//i.test(String(u || "")); })
+          : [];
         var srcHtml = srcs.length
           ? '<div class="research-query">' + srcs.map(function (u) {
               return '<a href="' + escapeHtml(u) + '" target="_blank" rel="noopener">source</a>';
