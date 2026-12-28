@@ -6,6 +6,10 @@ list in one place, writes a personalized, CV-attached draft for each contact,
 and files it into **your own Gmail Drafts folder**. You open Gmail, read it,
 and hit Send yourself. Nothing goes out automatically, ever.
 
+![A finished draft on Letterhead's letter sheet, with its quality score](docs/screenshots/draft.png)
+
+*Screenshots show the real app with made-up people and companies.*
+
 What it does:
 
 - **Per-company Gmail drafts** with your CV attached, created via the Gmail
@@ -24,6 +28,16 @@ What it does:
   instead of an email.
 - **Multi-user by design**: everyone signs in with their own Google account;
   row-level security means each person only ever sees their own data.
+
+## What it looks like
+
+**Your outreach list.** Each contact shows whether its draft is ready, pending or held back for scoring too low.
+
+![The companies list with drafted, pending and held rows](docs/screenshots/companies.png)
+
+**How a draft was made.** Every attempt, its score and the judge's notes, alongside what the writer was given.
+
+<img src="docs/screenshots/trace.png" alt="The trace panel with two attempts, their scores and the judge's notes" width="600">
 
 ## Using it
 
