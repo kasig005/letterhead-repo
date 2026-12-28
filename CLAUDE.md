@@ -196,8 +196,7 @@ agent's terminal action is always a reviewable Gmail draft.
 - **Voice-tuned prompts (2026-08-29, `generate-draft` v11).**
   `prompts/writing-guide.md` + `prompts/rubric.md` were rewritten to match
   the primary user's real sent-email voice (reverse-engineered via ChatGPT
-  + Gmail; source kept in `reference/voice-analysis.md`,
-  `reference/sample-emails.md`). Rubric now grades *voice match* (30 pts)
+  + Gmail; the source emails are private and are not kept in this repo). Rubric now grades *voice match* (30 pts)
   rather than a generic "impressive email". `reference/writing-skills/` holds
   vendored guidance from `Varnan-Tech/opendirectory` used to tighten them.
   Both `.md` files are still inlined into `index.ts` (see gotcha below).
